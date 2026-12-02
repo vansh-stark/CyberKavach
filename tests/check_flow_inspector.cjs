@@ -1,0 +1,21 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert/strict');
+const source=fs.readFileSync('frontend/app.js','utf8');
+const html=fs.readFileSync('frontend/index.html','utf8');
+const nodes={};
+const context={document:{querySelectorAll:()=>[],getElementById:id=>{
+    assert(html.includes('id="'+id+'"'),'Missing field '+id);
+    return nodes[id]??={textContent:''};
+}}};
+vm.createContext(context);
+vm.runInContext(source.slice(source.indexOf('function selectPacketRow('),source.indexOf('function togglePacketStream(')),context);
+context.selectPacketRow({classList:{add(){}}},{pred:'Benign',groundTruth:'Benign',conf:.95,dstPort:80,features:{'Destination Port':80,'Flow Duration':1000,'Total Fwd Packets':2,'Total Backward Packets':3,'Average Packet Size':24,'Total Length of Fwd Packets':40,'Total Length of Bwd Packets':60}});
+assert.equal(nodes['det-forward'].textContent,'2');
+assert.equal(nodes['det-backward'].textContent,'3');
+assert.equal(nodes['det-conf'].textContent,'95%');
+assert.equal(nodes['flow-bytes-text'].textContent,'100 flow bytes');
+context.selectPacketRow({classList:{add(){}}},{pred:'Benign',conf:0,features:{}});
+assert.equal(nodes['det-duration'].textContent,'Unavailable');
+assert.equal(nodes['det-conf'].textContent,'0%');
+assert(!html.includes('id="hex-view-content"'));
+assert.equal((html.match(/id="det-[^"]+"/g)||[]).length,8);
+console.log('Eight-field inspector, missing values, and removed content viewer verified.');

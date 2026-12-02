@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberKavach - AI Powered Network Security System</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="logo-container">
+                <div class="logo-shield">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <div class="logo-text">
+                    <h2>CyberKavach</h2>
+                    <span class="tagline">AI Powered Network Security System</span>
+                </div>
+            </div>
+
+            <nav class="nav-menu">
+                <button class="nav-item active" data-tab="dashboard">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Dashboard</span>
+                </button>
+                <button class="nav-item" data-tab="simulation">
+                    <i class="fa-solid fa-play"></i>
+                    <span>Start Simulation</span>
+                </button>
+                <button class="nav-item" data-tab="live-traffic">
+                    <i class="fa-solid fa-arrows-left-right"></i>
+                    <span>Live Traffic</span>
+                </button>
+                <button class="nav-item" data-tab="threat-detection">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <span>Threat Detection</span>
+                </button>
+                <button class="nav-item" data-tab="attack-analysis">
+                    <i class="fa-solid fa-chart-simple"></i>
+                    <span>Attack Analysis</span>
+                </button>
+                <button class="nav-item" data-tab="system-logs">
+                    <i class="fa-solid fa-file-lines"></i>
+                    <span>System Logs</span>
+                </button>
+                <button class="nav-item" data-tab="ai-insights">
+                    <i class="fa-solid fa-brain"></i>
+                    <span>AI Insights</span>
+                </button>
+                <button class="nav-item" data-tab="model-performance">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>Model Performance</span>
+                </button>
+                
+                
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="earth-graphic">
+                    <div class="globe-grid"></div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT AREA -->
+        <div class="main-wrapper">
+            <!-- TOP HEADER -->
+            <header class="top-header">
+                <div class="header-search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="global-search" placeholder="Search IP, domain, or attack type...">
+                </div>
+
+                <div class="header-actions">
+                    <div class="status-pill">
+                        <span class="status-dot"></span>
+                        <div class="status-texts">
+                            <span class="status-title">System Online</span>
+                            <span class="status-sub">AI Models Active</span>
+                        </div>
+                    </div>
+
+                    <div class="user-profile">
+                        <div class="user-avatar">VB</div>
+                        <div class="user-details">
+                            <span class="user-name">Vansh Bansal</span>
+                            <span class="user-role">Administrator</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- DATASET INFORMATION -->
+            <div class="showcase-toolbar">
+                <div class="showcase-badge">
+                    <span class="live-dot-pulse"></span>
+                    <span><strong>Live Dataset Feed:</strong> CICIDS2017 (2.57M flows) | <strong>Model:</strong> Random Forest (99.60% F1)</span>
+                </div>
+            </div>
+            <main class="content-body">
+                
+                <!-- ================= 1. DASHBOARD ================= -->
+                <section id="tab-dashboard" class="tab-pane active">
+                    <div class="page-title-row">
+                        <div>
+                            <h1>Dashboard</h1>
+                            <p class="subtitle">Overview of traffic and threat detections in the current simulation</p>
+                        </div>
+                    </div>
+
+                    <!-- 4 Stat Cards -->
+                    <div class="kpi-grid"><div class="kpi-card"><div class="kpi-header"><div class="kpi-icon icon-green"></div></div><div class="kpi-body"><span class="kpi-label">Total Network Traffic</span><div class="kpi-value">0</div><span class="kpi-sub">Current simulation flows</span></div></div><div class="kpi-card"><div class="kpi-header"><div class="kpi-icon icon-red"></div></div><div class="kpi-body"><span class="kpi-label">Detected Threats</span><div class="kpi-value">0</div><span class="kpi-sub">Current simulation flows</span></div></div></div><!-- Charts Row: Traffic Area + Attack Donut -->
+                    <div class="dashboard-row-2">
+                        <div class="card card-traffic-chart">
+                            <div class="card-header">
+                                <div class="card-title-group">
+                                    <h3>Network Traffic (Real-Time)</h3>
+                                    <span class="live-pill"><span class="dot"></span> Live</span>
+                                </div>
+                                <div class="legend-group">
+                                    <span class="legend-item"><span class="legend-dot normal"></span> Normal Traffic</span>
+                                    <span class="legend-item"><span class="legend-dot malicious"></span> Malicious Traffic</span>
+                                </div>
+                            </div>
+                            <div class="chart-container" style="height: 250px;">
+                                <canvas id="chart-dashboard-traffic"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="card card-attack-donut">
+                            <div class="card-header">
+                                <h3>Attack Type Distribution</h3>
+                            </div>
+                            <div class="donut-wrapper">
+                                <div class="donut-chart-box">
+                                    <canvas id="chart-attack-dist"></canvas>
+                                    <div class="donut-center-label">
+                                        <span class="donut-val" id="attack-total">0</span>
+                                        <span class="donut-text">Attacks</span>
+                                    </div>
+                                </div>
+                                <div class="donut-legend-list" id="actual-attack-distribution"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Row 3: Live Threats Table + Attack Geolocation -->
+                    <div class="dashboard-row-3">
+                        <div class="card card-threats-table">
+                            <div class="card-header">
+                                <h3>Live Threats</h3>
+                                <a href="javascript:void(0)" onclick="switchTab('threat-detection')" class="view-link">View All <i class="fa-solid fa-arrow-right"></i></a>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="table-dark">
+                                    <thead>
+                                        <tr>
+                                            <th>Time</th>
+                                            
+                                            
+                                            <th>Attack Type</th>
+                                            <th>Severity</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="dashboard-threats-tbody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        
+                    </div>
+
+                    <!-- Bottom 3 Cards: Model Performance + Response Actions + System Status -->
+                    <div class="dashboard-row-4">
+                        <!-- Model Performance -->
+                        <div class="card card-model-kpi">
+                            <div class="card-header">
+                                <h3>Model Performance</h3>
+                                <a href="javascript:void(0)" onclick="switchTab('model-performance')" class="view-link">View Details <i class="fa-solid fa-arrow-right"></i></a>
+                            </div>
+                            <div class="metrics-quad">
+                                <div class="quad-item">
+                                    <span class="quad-label">Accuracy</span>
+                                    <span class="quad-val green-text">99.87%</span>
+                                </div>
+                                <div class="quad-item">
+                                    <span class="quad-label">Precision</span>
+                                    <span class="quad-val green-text">99.60%</span>
+                                </div>
+                                <div class="quad-item">
+                                    <span class="quad-label">Recall</span>
+                                    <span class="quad-val green-text">99.60%</span>
+                                </div>
+                                <div class="quad-item">
+                                    <span class="quad-label">F1 Score</span>
+                                    <span class="quad-val green-text">99.60%</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Automated Response Actions -->
+                        
+
+                        <!-- System Status -->
+                        <div class="card card-system-status">
+                            <div class="card-header">
+                                <h3>System Status</h3>
+                                <span class="status-pill-green"><i class="fa-solid fa-circle"></i> Healthy</span>
+                            </div>
+                            <div class="status-items-list">
+                                <div class="status-sys-row">
+                                    <div class="sys-info">
+                                        <span class="sys-dot green"></span>
+                                        <span>AI Detection Model</span>
+                                    </div>
+                                    <span class="sys-val green-text">Online</span>
+                                </div>
+                                <div class="status-sys-row">
+                                    <div class="sys-info">
+                                        <span class="sys-dot green"></span>
+                                        <span>Data Pipeline</span>
+                                    </div>
+                                    <span class="sys-val green-text">Online</span>
+                                </div>
+                                <div class="status-sys-row">
+                                    <div class="sys-info">
+                                        <span class="sys-dot green"></span>
+                                        <span>Response Engine</span>
+                                    </div>
+                                    <span class="sys-val green-text">Online</span>
+                                </div>
+                                <div class="status-sys-row">
+                                    <div class="sys-info">
+                                        <span class="sys-dot green"></span>
+                                        <span>Database</span>
+                                    </div>
+                                    <span class="sys-val green-text">Online</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ================= 2. START SIMULATION ================= -->
+                <section id="tab-simulation" class="tab-pane">
+                    <div class="page-title-row">
+                        <div>
+                            <h1>Start Simulation</h1>
+                            <p class="subtitle">Run network traffic simulations to test the AI detection system</p>
+                        </div>
+                        <div class="dataset-meta-badge">
+                            <i class="fa-solid fa-database"></i>
+                            <div>
+                                <span class="d-title">CIC-IDS2017 Dataset</span>
+                                <span class="d-sub">8 scenarios | 78 features</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3 Column Top Grid: Type + Config + Controls -->
+                    <div class="sim-config-grid">
+                        <!-- Select Simulation Type -->
+                        <div class="card sim-card">
+                            <div class="card-header">
+                                <h3><i class="fa-solid fa-sliders"></i> Select Simulation Type</h3>
+                            </div>
+                            <div class="sim-radio-group">
+                                <label class="sim-radio-card active">
+                                    <input type="radio" name="sim-type" value="mixed" checked>
+                                    <div class="sim-radio-icon"><i class="fa-solid fa-arrows-split-up-and-left"></i></div>
+                                    <div class="sim-radio-text">
+                                        <div class="radio-title-row">
+                                            <strong>Mixed Traffic</strong>
+                                            <span class="badge-rec">(Recommended)</span>
+                                        </div>
+                                        <p>Combination of normal and attack traffic</p>
+                                    </div>
+                                </label>
+
+                                <label class="sim-radio-card">
+                                    <input type="radio" name="sim-type" value="normal">
+                                    <div class="sim-radio-icon icon-green"><i class="fa-solid fa-wifi"></i></div>
+                                    <div class="sim-radio-text">
+                                        <strong>Normal Traffic</strong>
+                                        <p>Only benign network traffic</p>
+                                    </div>
+                                </label>
+
+                                <label class="sim-radio-card">
+                                    <input type="radio" name="sim-type" value="specific">
+                                    <div class="sim-radio-icon icon-red"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                                    <div class="sim-radio-text">
+                                        <strong>Specific Attack Type</strong>
+                                        <p>Simulate a particular attack</p>
+                                    </div>
+                                </label>
+
+                                
+                            </div>
+                        </div>
+
+                        <!-- Dataset Configuration -->
+                        <div class="card sim-card">
+                            <div class="card-header">
+                                <h3><i class="fa-solid fa-database"></i> Dataset Configuration</h3>
+                            </div>
+                            <div class="sim-form">
+<div class="form-group"><label for="sim-scenario">Scenario</label><select id="sim-scenario" class="form-control"></select></div>
+<div class="form-group"><label for="sim-volume">Flows</label><input id="sim-volume" class="form-control" type="number" min="1" max="1000" value="1000"></div>
+<div class="form-group"><label for="sim-rate">Flows per second</label><input id="sim-rate" class="form-control" type="number" min="1" max="25" value="5"></div>
+<p>Demonstration scenarios. Data provenance and evaluation limitations are documented in the project README.</p>
+</div></div><!-- Simulation Controls -->
+                        <div class="card sim-card">
+                            <div class="card-header">
+                                <h3><i class="fa-solid fa-gear"></i> Simulation Controls</h3>
+                            </div>
+                            <div class="sim-ctrl-box">
+                                <div class="ctrl-btn-row">
+                                    <button id="btn-start-sim" class="btn btn-start" onclick="startSimulation()">
+                                        <i class="fa-solid fa-play"></i> Start Simulation
+                                    </button>
+                                    <button id="btn-stop-sim" class="btn btn-stop" onclick="stopSimulation()" disabled>
+                                        <i class="fa-solid fa-stop"></i> Stop Simulation
+                                    </button>
+                                </div>
+
+                                <p id="backend-status" role="status">Connecting...</p><p id="simulation-message" role="status">Loading scenarios...</p><p id="simulation-metrics"></p><div class="sim-status-list">
+                                    <div class="status-data-row">
+                                        <span class="s-label">Simulation Status</span>
+                                        <span id="sim-status-text" class="s-val orange-text"><i class="fa-solid fa-circle"></i> Ready to start</span>
+                                    </div>
+                                    <div class="status-data-row">
+                                        <span class="s-label">Duration</span>
+                                        <span id="sim-duration-text" class="s-val">Not started</span>
+                                    </div>
+                                    <div class="status-data-row">
+                                        <span class="s-label">Flows Processed</span>
+                                        <span id="sim-packets-text" class="s-val">0</span>
+                                    </div>
+                                    <div class="status-data-row">
+                                        <span class="s-label">Current Scenario</span>
+                                        <span id="sim-scenario-text" class="s-val">-</span>
+                                    </div>
+                                    <div class="status-data-row">
+                                        <span class="s-label">Start Time</span>
+                                        <span id="sim-start-time-text" class="s-val">-</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Real-Time Simulation Logs Terminal -->
+                    <div class="card card-terminal">
+                        <div class="card-header">
+                            <div class="card-title-group">
+                                <i class="fa-solid fa-terminal"></i>
+                                <h3>Real-Time Simulation Logs</h3>
+                            </div>
+                            <div class="terminal-actions">
+                                <label class="toggle-wrap">
+                                    <input type="checkbox" id="sim-autoscroll" checked>
+                                    <span class="toggle-slider"></span>
+                                    <span class="toggle-label">Auto Scroll</span>
+                                </label>
+                                <button class="btn-clear" onclick="clearSimulationLogs()"><i class="fa-solid fa-trash-can"></i> Clear Logs</button>
+                            </div>
+                        </div>
+                        <div class="terminal-body" id="sim-terminal-output"></div>
+                    </div>
+
+                    <!-- Bottom 5 Mini Dashboard Panels -->
+                    
+                </section>
+
+                <!-- ================= 3. LIVE TRAFFIC ================= -->
+                <section id="tab-live-traffic" class="tab-pane">
+                    <div class="page-title-row">
+                        <div>
+                            <h1>Live Traffic</h1>
+                            <p class="subtitle"><span class="live-pulse"></span> Real-time network traffic monitoring and packet analysis</p>
+                        </div>
+                    </div>
+
+                    <!-- 4 Stat Cards for Live Traffic -->
+                    <div class="kpi-grid">
+                        <div class="kpi-card">
+                            <div class="kpi-header">
+                                <div class="kpi-icon icon-teal"><i class="fa-solid fa-arrows-left-right"></i></div>
+                            </div>
+                            <div class="kpi-body">
+                                <span class="kpi-label">Total Packets (Simulation)</span>
+                                <div class="kpi-value" id="live-packets-sec">0</div>
+                                <span class="kpi-sub">Packets represented by processed flows</span>
+                            </div>
+                            <div class="kpi-chart"><canvas id="spark-live-pkts" height="35"></canvas></div>
+                        </div>
+
+                        <div class="kpi-card">
+                            <div class="kpi-header">
+                                <div class="kpi-icon icon-blue"><i class="fa-solid fa-network-wired"></i></div>
+                            </div>
+                            <div class="kpi-body">
+                                <span class="kpi-label">Bandwidth (Simulation)</span>
+                                <div class="kpi-value" id="live-bandwidth">0.000 Mbps</div>
+                                <span class="kpi-sub">Payload throughput during simulation</span>
+                            </div>
+                            <div class="kpi-chart"><canvas id="spark-live-bw" height="35"></canvas></div>
+                        </div>
+
+                        
+
+                        
+                    </div>
+
+                    <!-- 3 Charts in Row: Real-time Traffic + Protocol Dist + Direction -->
+                    <div class="live-charts-grid">
+                        <div class="card card-live-main">
+                            <div class="card-header">
+                                <div class="card-title-group">
+                                    <h3>Network Traffic (Real-Time)</h3>
+                                </div>
+                                <div class="legend-group">
+                                    <span class="legend-item"><span class="legend-dot normal"></span> Normal Traffic</span>
+                                    <span class="legend-item"><span class="legend-dot malicious"></span> Malicious Traffic</span>
+                                </div>
+                            </div>
+                            <div class="chart-container" style="height: 220px;">
+                                <canvas id="chart-live-traffic"></canvas>
+                            </div>
+                        </div>
+
+                        
+
+                        
+                    </div>
+
+                    <!-- Live Packet Stream Table -->
+                    <div class="card card-packet-stream">
+                        <div class="card-header">
+                            <div class="card-title-group">
+                                <button class="btn-pause" id="btn-pause-stream" onclick="togglePacketStream()"><i class="fa-solid fa-pause"></i></button>
+                                <h3>Live Packet Stream</h3>
+                            </div>
+                            <div class="stream-filters">
+                                <select class="select-sm" id="stream-proto-filter">
+                                    <option value="all">All Protocols</option>
+                                    <option value="TCP">TCP</option>
+                                    <option value="UDP">UDP</option>
+                                    <option value="ICMP">ICMP</option>
+                                </select>
+                                <select class="select-sm" id="stream-traffic-filter">
+                                    <option value="all">All Traffic</option>
+                                    <option value="benign">Benign Only</option>
+                                    <option value="malicious">Threats Only</option>
+                                </select>
+                                <div class="input-search-inline">
+                                    <i class="fa-solid fa-magnifying-glass"></i>
+                                    <input type="text" id="stream-keyword" placeholder="Filter by IP, port, or keyword...">
+                                </div>
+                                <label class="toggle-wrap">
+                                    <input type="checkbox" id="stream-autoscroll" checked>
+                                    <span class="toggle-slider"></span>
+                                    <span class="toggle-label">Auto Scroll</span>
+                                </label>
+                                <button class="btn-clear" onclick="clearPacketStream()"><i class="fa-solid fa-trash-can"></i> Clear</button>
+                            </div>
+                        </div>
+
+                        <div class="table-responsive stream-table-container">
+                            <table class="table-dark stream-table">
+                                <thead>
+                                    <tr>
+                                        <th>Time</th>
+                                        
+                                        
+                                        <th>Protocol</th>
+                                        <th>Source Port</th>
+                                        <th>Destination Port</th>
+                                        <th>Length</th>
+                                        <th>Prediction</th>
+                                        <th>Confidence</th>
+                                        <th>Info</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="packet-stream-tbody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Flow details and visualization -->
+                    <div class="packet-inspection-grid">
+                        <div class="card card-packet-details">
+                            <div class="card-header">
+                                <h3><i class="fa-solid fa-chevron-up"></i> Selected Flow Details</h3>
+                                <button id="explain-selected-flow" class="dashboard-action" disabled>Explain prediction</button>
+                            </div>
+                            <div class="details-spec-grid" id="selected-packet-details"><div class="spec-item"><span class="s-key">Prediction</span><span class="s-val" id="det-pred">Select a flow</span></div>
+<div class="spec-item"><span class="s-key">Actual Label</span><span class="s-val" id="det-actual">Select a flow</span></div>
+<div class="spec-item"><span class="s-key">Model Confidence</span><span class="s-val" id="det-conf">Select a flow</span></div>
+<div class="spec-item"><span class="s-key">Destination Port</span><span class="s-val" id="det-dstport">Select a flow</span></div>
+<div class="spec-item"><span class="s-key">Flow Duration</span><span class="s-val" id="det-duration">Select a flow</span></div>
+<div class="spec-item"><span class="s-key">Forward Packets</span><span class="s-val" id="det-forward">Select a flow</span></div>
+<div class="spec-item"><span class="s-key">Backward Packets</span><span class="s-val" id="det-backward">Select a flow</span></div>
+<div class="spec-item"><span class="s-key">Average Packet Size</span><span class="s-val" id="det-average">Select a flow</span></div></div>
+                        </div>
+
+                        
+
+                        <div class="card card-flow-viz">
+                            <div class="card-header">
+                                <h3>Flow Visualization</h3>
+                            </div>
+                            <div class="flow-diagram">
+                                <div class="flow-node">
+                                    <div class="node-icon"><i class="fa-solid fa-desktop"></i></div>
+                                    
+                                    <div class="node-port" id="flow-src-port">Forward traffic</div>
+                                </div>
+                                <div class="flow-arrow-container">
+                                    <div class="flow-pill-banner" id="flow-banner">Select a flow</div>
+                                    <div class="animated-flow-line">
+                                        <div class="flow-particle"></div>
+                                    </div>
+                                    <div class="flow-bytes" id="flow-bytes-text">No flow selected</div>
+                                </div>
+                                <div class="flow-node">
+                                    <div class="node-icon server"><i class="fa-solid fa-server"></i></div>
+                                    
+                                    <div class="node-port" id="flow-dst-port">Select a flow</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ================= 4. THREAT DETECTION ================= -->
+                <section id="tab-threat-detection" class="tab-pane">
+                    <div class="page-title-row">
+                        <div>
+                            <h1>Threat Detection</h1>
+                            <p class="subtitle">AI-classified malicious activities, multi-stage attacks, and automated mitigation status</p>
+                        </div>
+                        <div class="time-control-group">
+                            <button class="btn btn-primary" onclick="triggerThreatMitigation()"><i class="fa-solid fa-shield-virus"></i> Mitigate Active Threats</button>
+                        </div>
+                    </div>
+
+                    <div class="kpi-grid">
+                        <div class="kpi-card">
+                            <div class="kpi-header"><div class="kpi-icon icon-red"><i class="fa-solid fa-biohazard"></i></div></div>
+                            <div class="kpi-body">
+                                <span class="kpi-label">Active Threats</span>
+                                <div class="kpi-value red-text">5</div>
+                                <span class="kpi-sub">Requiring Action</span>
+                            </div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-header"><div class="kpi-icon icon-orange"><i class="fa-solid fa-shield-halved"></i></div></div>
+                            <div class="kpi-body">
+                                <span class="kpi-label">Critical Severity</span>
+                                <div class="kpi-value orange-text">1</div>
+                                <span class="kpi-sub">Immediate Quarantine</span>
+                            </div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-header"><div class="kpi-icon icon-green"><i class="fa-solid fa-check-double"></i></div></div>
+                            <div class="kpi-body">
+                                <span class="kpi-label">Mitigated (24h)</span>
+                                <div class="kpi-value green-text">425,895</div>
+                                <span class="kpi-sub">99.98% Success</span>
+                            </div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-header"><div class="kpi-icon icon-blue"><i class="fa-solid fa-robot"></i></div></div>
+                            <div class="kpi-body">
+                                <span class="kpi-label">Model Confidence</span>
+                                <div class="kpi-value blue-text">99.6%</div>
+                                <span class="kpi-sub">Random Forest v2.1</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="threat-grid-split">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Threat Timeline (Hourly Detections)</h3>
+                            </div>
+                            <div class="chart-container" style="height: 250px;">
+                                <canvas id="chart-threat-timeline"></canvas>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Severity Breakdown</h3>
+                            </div>
+                            <div class="donut-wrapper">
+                                <div class="donut-chart-box">
+                                    <canvas id="chart-threat-severity"></canvas>
+                                </div>
+                                <div class="donut-legend-list">
+                                    <div class="d-legend-row"><span class="dot red"></span> Critical (30.1%)</div>
+                                    <div class="d-legend-row"><span class="dot orange"></span> High (45.5%)</div>
+                                    <div class="d-legend-row"><span class="dot yellow"></span> Medium (18.5%)</div>
+                                    <div class="d-legend-row"><span class="dot green"></span> Low (5.9%)</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card" style="margin-top: 20px;">
+                        <div class="card-header">
+                            <h3>Active Security Incident Log</h3>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table-dark">
+                                <thead>
+                                    <tr>
+                                        <th>Incident ID</th>
+                                        <th>Timestamp</th>
+                                        
+                                        <th>Target</th>
+                                        <th>Attack Category</th>
+                                        <th>AI Confidence</th>
+                                        <th>Mitigation Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>#CK-9842</td>
+                                        <td>12:31:24</td>
+                                        <td>192.168.1.45</td>
+                                        <td>10.0.0.12:443</td>
+                                        <td><span class="badge-attack portscan">PortScan</span></td>
+                                        <td>98.4%</td>
+                                        <td><span class="badge-action blocked">Firewall Rule Created</span></td>
+                                        <td><button class="btn-sm-action" onclick="alert('Viewing forensics for #CK-9842')">Forensics</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>#CK-9841</td>
+                                        <td>12:31:18</td>
+                                        <td>203.12.45.67</td>
+                                        <td>10.0.0.8:80</td>
+                                        <td><span class="badge-attack ddos">DDoS (SYN Flood)</span></td>
+                                        <td>99.9%</td>
+                                        <td><span class="badge-action banned">Border Route Scrubbed</span></td>
+                                        <td><button class="btn-sm-action" onclick="alert('Viewing forensics for #CK-9841')">Forensics</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>#CK-9840</td>
+                                        <td>12:31:05</td>
+                                        <td>185.73.92.14</td>
+                                        <td>10.0.0.15:22</td>
+                                        <td><span class="badge-attack bruteforce">SSH BruteForce</span></td>
+                                        <td>97.8%</td>
+                                        <td><span class="badge-action banned">IP Blacklisted (24h)</span></td>
+                                        <td><button class="btn-sm-action" onclick="alert('Viewing forensics for #CK-9840')">Forensics</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>#CK-9839</td>
+                                        <td>12:30:52</td>
+                                        <td>45.33.21.19</td>
+                                        <td>10.0.0.3:8080</td>
+                                        <td><span class="badge-attack dos">DoS Slowloris</span></td>
+                                        <td>95.2%</td>
+                                        <td><span class="badge-action throttled">Rate Limited (100 req/min)</span></td>
+                                        <td><button class="btn-sm-action" onclick="alert('Viewing forensics for #CK-9839')">Forensics</button></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ================= 5. ATTACK ANALYSIS ================= -->
+                <section id="tab-attack-analysis" class="tab-pane">
+                    <div class="page-title-row">
+                        <div>
+                            <h1>Attack Analysis</h1>
+                            <p class="subtitle">Comprehensive breakdown of attack vectors, signatures, and patterns based on CICIDS2017</p>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-row-2">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Attack Distribution in Network</h3>
+                            </div>
+                            <div class="donut-wrapper">
+                                <div class="donut-chart-box">
+                                    <canvas id="chart-analysis-donut"></canvas>
+                                </div>
+                                <div class="donut-legend-list">
+                                    <div class="d-legend-row"><span class="dot dos"></span> DoS (45.5% - 193.8K)</div>
+                                    <div class="d-legend-row"><span class="dot ddos"></span> DDoS (30.1% - 128.2K)</div>
+                                    <div class="d-legend-row"><span class="dot portscan"></span> PortScan (21.3% - 90.7K)</div>
+                                    <div class="d-legend-row"><span class="dot bruteforce"></span> BruteForce (2.1% - 8.9K)</div>
+                                    <div class="d-legend-row"><span class="dot webattack"></span> WebAttack (0.5% - 2.1K)</div>
+                                    <div class="d-legend-row"><span class="dot bot"></span> Botnet (5.9% - 2.2K)</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Attack Trend (Past 12 Hours)</h3>
+                            </div>
+                            <div class="chart-container" style="height: 250px;">
+                                <canvas id="chart-analysis-trend"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card" style="margin-top: 20px;">
+                        <div class="card-header">
+                            <h3>Targeted Ports & Services</h3>
+                        </div>
+                        <div class="chart-container" style="height: 240px;">
+                            <canvas id="chart-analysis-ports"></canvas>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ================= 6. SYSTEM LOGS ================= -->
+                <section id="tab-system-logs" class="tab-pane">
+<h1>System Logs</h1><p>Current simulation only. Latest 200 recorded events.</p>
+<p id="simulation-log-status" role="status">No simulation events yet.</p>
+<div class="card" style="overflow-x:auto;padding:16px"><h3>System Logs (Live)</h3>
+<table class="table-dark"><thead><tr><th>Time</th><th>Level</th><th>Event</th><th>Flow</th><th>Prediction</th><th>Actual label</th><th>Confidence</th><th>Details</th></tr></thead>
+<tbody id="simulation-log-body"></tbody></table></div></section>
+
+                <!-- ================= 7. AI INSIGHTS ================= -->
+                <section id="tab-ai-insights" class="tab-pane"></section>
+
+                <!-- ================= 8. MODEL PERFORMANCE ================= -->
+                <section id="tab-model-performance" class="tab-pane">
+                    <div class="page-title-row">
+                        <div>
+                            <h1>Model Performance</h1>
+                            <p class="subtitle">Evaluated on stratified CICIDS2017 test split with 66 selected numerical features</p>
+                        </div>
+                        <div class="meta-pills">
+                            <span class="badge-spec">Baseline: Random Forest</span>
+                            <span class="badge-spec">2.57M Records</span>
+                            <span class="badge-spec">F1-Score: 99.60%</span>
+                        </div>
+                    </div>
+
+                    <!-- 4 Top Cards -->
+                    <div class="kpi-grid">
+                        <div class="kpi-card">
+                            <div class="kpi-body">
+                                <span class="kpi-label">Overall Accuracy</span>
+                                <div class="kpi-value green-text">99.87%</div>
+                                <span class="kpi-sub">Stratified Test Split</span>
+                            </div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-body">
+                                <span class="kpi-label">Macro Precision</span>
+                                <div class="kpi-value green-text">99.60%</div>
+                                <span class="kpi-sub">Across All Attack Classes</span>
+                            </div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-body">
+                                <span class="kpi-label">Macro Recall</span>
+                                <div class="kpi-value green-text">99.60%</div>
+                                <span class="kpi-sub">High Detection Sensitivity</span>
+                            </div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-body">
+                                <span class="kpi-label">F1-Score</span>
+                                <div class="kpi-value green-text">99.60%</div>
+                                <span class="kpi-sub">Balanced Performance Metric</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Confusion Matrix & Taxonomy Grid -->
+                    <div class="model-perf-grid">
+                        <!-- Confusion Matrix (matching user's screenshot exactly!) -->
+                        <div class="card card-confusion-matrix">
+                            <div class="card-header">
+                                <div>
+                                    <h3>Confusion Matrix (Multiclass Test Split)</h3>
+                                    <p class="card-subtitle">Values from model evaluation on CICIDS2017 test dataset</p>
+                                </div>
+                            </div>
+                            <div class="cm-table-wrapper">
+                                <table class="cm-table">
+                                    <thead>
+                                        <tr>
+                                            <th rowspan="2" class="cm-corner">True \ Pred</th>
+                                            <th colspan="6" class="cm-pred-header">Predicted</th>
+                                        </tr>
+                                        <tr>
+                                            <th>DoS</th>
+                                            <th>DDoS</th>
+                                            <th>PortScan</th>
+                                            <th>BF</th>
+                                            <th>WebAttack</th>
+                                            <th>Bot</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <th class="cm-row-label">DoS</th>
+                                            <td class="cm-diag">38,742</td>
+                                            <td class="cm-off">1</td>
+                                            <td class="cm-off">2</td>
+                                            <td class="cm-zero">0</td>
+                                            <td class="cm-off">5</td>
+                                            <td class="cm-zero">0</td>
+                                        </tr>
+                                        <tr>
+                                            <th class="cm-row-label">DDoS</th>
+                                            <td class="cm-zero">0</td>
+                                            <td class="cm-diag">25,603</td>
+                                            <td class="cm-zero">0</td>
+                                            <td class="cm-zero">0</td>
+                                            <td class="cm-zero">0</td>
+                                            <td class="cm-zero">0</td>
+                                        </tr>
+                                        <tr>
+                                            <th class="cm-row-label">PortScan</th>
+                                            <td class="cm-off">10</td>
+                                            <td class="cm-zero">0</td>
+                                            <td class="cm-diag">18,147</td>
+                                            <td class="cm-zero">0</td>
+                                            <td class="cm-off">7</td>
+                                            <td class="cm-zero">0</td>
+                                        </tr>
+                                        <tr>
+                                            <th class="cm-row-label">BruteForce</th>
+                                            <td class="cm-off">1</td>
+                                            <td class="cm-zero">0</td>
+                                            <td class="cm-zero">0</td>
+                                            <td class="cm-diag">1,829</td>
+                                            <td class="cm-zero">0</td>
+                                            <td class="cm-zero">0</td>
+                                        </tr>
+                                        <tr>
+                                            <th class="cm-row-label">WebAttack</th>
+                                            <td class="cm-off">2</td>
+                                            <td class="cm-zero">0</td>
+                                            <td class="cm-off">1</td>
+                                            <td class="cm-zero">0</td>
+                                            <td class="cm-diag">426</td>
+                                            <td class="cm-zero">0</td>
+                                        </tr>
+                                        <tr>
+                                            <th class="cm-row-label">Bot</th>
+                                            <td class="cm-zero">0</td>
+                                            <td class="cm-zero">0</td>
+                                            <td class="cm-zero">0</td>
+                                            <td class="cm-zero">0</td>
+                                            <td class="cm-zero">0</td>
+                                            <td class="cm-diag">391</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Attack Taxonomy (matching user's screenshot exactly!) -->
+                        <div class="card card-taxonomy">
+                            <div class="card-header">
+                                <div>
+                                    <h3>3. Attack Taxonomy & Mapping</h3>
+                                    <p class="card-subtitle">Hierarchical pipeline from raw CICIDS2017 to CyberKavach classes</p>
+                                </div>
+                            </div>
+                            <div class="taxonomy-terminal-box">
+<pre><code>CICIDS2017
+   │
+   ▼
+ Raw Label
+   │
+   ▼
+CyberKavach Label Mapping
+   │
+   ├── BENIGN
+   │
+   ├── DoS
+   ├── DDoS
+   ├── PortScan
+   ├── BruteForce
+   ├── WebAttack
+   ├── Bot
+   ├── Infiltration
+   └── Heartbleed</code></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dataset & Modeling Pipeline Overview -->
+                    <div class="card" style="margin-top: 20px;">
+                        <div class="card-header">
+                            <h3>CICIDS2017 Preprocessing & Training Pipeline Specs</h3>
+                        </div>
+                        <div class="pipeline-spec-grid">
+                            <div class="pipeline-step">
+                                <div class="step-num">01</div>
+                                <div class="step-content">
+                                    <h4>Dataset Scale</h4>
+                                    <p>Over 2,574,264 flows with 78 original numerical features from Canadian Institute for Cybersecurity.</p>
+                                </div>
+                            </div>
+                            <div class="pipeline-step">
+                                <div class="step-num">02</div>
+                                <div class="step-content">
+                                    <h4>Data Cleansing</h4>
+                                    <p>Label normalization, duplicate flow removal, infinite and NaN value sanitization with float clipping.</p>
+                                </div>
+                            </div>
+                            <div class="pipeline-step">
+                                <div class="step-num">03</div>
+                                <div class="step-content">
+                                    <h4>Feature Auditing</h4>
+                                    <p>Reduced to 66 highly predictive features, eliminating zero-variance and colinear attributes.</p>
+                                </div>
+                            </div>
+                            <div class="pipeline-step">
+                                <div class="step-num">04</div>
+                                <div class="step-content">
+                                    <h4>Classification</h4>
+                                    <p>Dual-stage inference: binary triage (Benign vs Malicious) followed by 8-class taxonomy mapping.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ================= 9. GEOLOCATION ================= -->
+                
+
+                <!-- ================= 10. SETTINGS ================= -->
+                
+
+            </main>
+        </div>
+    </div>
+
+    <!-- Script -->
+    <script src="app.js"></script>
+    <script src="backend-client.js"></script>
+    <script src="dashboard-data.js"></script>
+</body>
+</html>

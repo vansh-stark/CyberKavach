@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+.pytest_cache/
+instance/
+models/*.joblib
+tmp/
+.env
+captures/*.pcap
+captures/*.pcapng

@@ -1,0 +1,4 @@
+-r requirements.txt
+-r requirements-ml.txt
+-r requirements-pcap.txt
+pytest==9.2.0

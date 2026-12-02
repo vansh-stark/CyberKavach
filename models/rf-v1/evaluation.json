@@ -1,0 +1,209 @@
+{
+  "evaluation": "Deduplicated stratified random holdout; NOT external captured-traffic validation",
+  "seed": 42,
+  "input_rows": 2830743,
+  "excluded_labels": {
+    "Infiltration": 36,
+    "Heartbleed": 11
+  },
+  "forest_parameters": {
+    "n_estimators": 100,
+    "max_depth": 24,
+    "min_samples_leaf": 2,
+    "class_weight": "balanced_subsample",
+    "workers": 4
+  },
+  "duplicate_or_conflicting_rows_removed": 332638,
+  "train_rows": 1998446,
+  "test_rows": 499612,
+  "class_counts": {
+    "BENIGN": 2072961,
+    "DoS": 193581,
+    "DDoS": 128013,
+    "PortScan": 90255,
+    "BruteForce": 9152,
+    "WebAttack": 2143,
+    "Bot": 1953
+  },
+  "binary": {
+    "classification_report": {
+      "BENIGN": {
+        "precision": 0.9997249286986232,
+        "recall": 0.9993535813522693,
+        "f1-score": 0.9995392205348419,
+        "support": 414592.0
+      },
+      "ATTACK": {
+        "precision": 0.9968534998943339,
+        "recall": 0.9986591390261115,
+        "f1-score": 0.9977555025441555,
+        "support": 85020.0
+      },
+      "accuracy": 0.9992354066755802,
+      "macro avg": {
+        "precision": 0.9982892142964785,
+        "recall": 0.9990063601891903,
+        "f1-score": 0.9986473615394986,
+        "support": 499612.0
+      },
+      "weighted avg": {
+        "precision": 0.9992362917624794,
+        "recall": 0.9992354066755802,
+        "f1-score": 0.9992356815814778,
+        "support": 499612.0
+      }
+    },
+    "labels": [
+      "BENIGN",
+      "ATTACK"
+    ],
+    "confusion_matrix": [
+      [
+        414324,
+        268
+      ],
+      [
+        114,
+        84906
+      ]
+    ]
+  },
+  "end_to_end": {
+    "classification_report": {
+      "BENIGN": {
+        "precision": 0.9997249286986232,
+        "recall": 0.9993535813522693,
+        "f1-score": 0.9995392205348419,
+        "support": 414592.0
+      },
+      "DoS": {
+        "precision": 0.9980385072007433,
+        "recall": 0.9988118607294142,
+        "f1-score": 0.9984250342103225,
+        "support": 38716.0
+      },
+      "DDoS": {
+        "precision": 0.99984375,
+        "recall": 0.9997265945397024,
+        "f1-score": 0.9997851688377634,
+        "support": 25603.0
+      },
+      "PortScan": {
+        "precision": 0.99536449423321,
+        "recall": 0.9992244196997396,
+        "f1-score": 0.997290722105496,
+        "support": 18051.0
+      },
+      "BruteForce": {
+        "precision": 0.9994538503549972,
+        "recall": 1.0,
+        "f1-score": 0.9997268505872713,
+        "support": 1830.0
+      },
+      "WebAttack": {
+        "precision": 0.9723502304147466,
+        "recall": 0.9836829836829837,
+        "f1-score": 0.9779837775202781,
+        "support": 429.0
+      },
+      "Bot": {
+        "precision": 0.7420814479638009,
+        "recall": 0.8388746803069054,
+        "f1-score": 0.787515006002401,
+        "support": 391.0
+      },
+      "accuracy": 0.9991893709518587,
+      "macro avg": {
+        "precision": 0.9581224584094459,
+        "recall": 0.9742391600444307,
+        "f1-score": 0.9657522542569107,
+        "support": 499612.0
+      },
+      "weighted avg": {
+        "precision": 0.9992166584101435,
+        "recall": 0.9991893709518587,
+        "f1-score": 0.9992004919646154,
+        "support": 499612.0
+      }
+    },
+    "labels": [
+      "BENIGN",
+      "DoS",
+      "DDoS",
+      "PortScan",
+      "BruteForce",
+      "WebAttack",
+      "Bot"
+    ],
+    "confusion_matrix": [
+      [
+        414324,
+        64,
+        2,
+        83,
+        1,
+        4,
+        114
+      ],
+      [
+        38,
+        38670,
+        2,
+        1,
+        0,
+        5,
+        0
+      ],
+      [
+        5,
+        2,
+        25596,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        2,
+        9,
+        0,
+        18037,
+        0,
+        3,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1830,
+        0,
+        0
+      ],
+      [
+        6,
+        1,
+        0,
+        0,
+        0,
+        422,
+        0
+      ],
+      [
+        63,
+        0,
+        0,
+        0,
+        0,
+        0,
+        328
+      ]
+    ]
+  },
+  "limitations": [
+    "Random splitting can retain correlations across hosts and capture days.",
+    "Use a separate capture-day/environment dataset before claiming real-world performance.",
+    "Test data is not used for fitting or threshold tuning."
+  ]
+}
