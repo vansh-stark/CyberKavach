@@ -1,14 +1,12 @@
 # CyberKavach backend
 
-Flask + SQLite backend and a connected copy of your existing dashboard. The original
-`C:\Users\bansa\Desktop\CyberKavach_Project1` is unchanged.
+Flask + SQLite backend with a connected dashboard.
 
 ## Run on Windows
 
-From `C:\Users\bansa\Desktop\major_new`:
+From the project root, after installing the dependencies:
 
 ```powershell
-# The virtual environment is already installed on this machine.
 .venv\Scripts\python.exe run.py
 ```
 
